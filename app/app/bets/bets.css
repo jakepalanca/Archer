@@ -1,0 +1,52 @@
+.banner-div {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.46), rgba(0, 0, 0, 0.46)), url('/images/betting-banner.jpg');
+  background-size: cover;
+  background-position: center;
+}
+
+summary {
+  list-style: none;
+  /* Hide default list style */
+  display: flex;
+  /* Use flexbox for alignment */
+  justify-content: space-between;
+  /* Space out content and indicator */
+  align-items: center;
+  /* Vertically align items */
+  cursor: pointer;
+  /* Indicate interactivity */
+}
+
+summary::after {
+  content: '▶';
+  /* Custom indicator for closed state */
+  font-size: .8em;
+  transition: transform .2s ease;
+  /* Smooth transition for rotation */
+  float: right;
+}
+
+details {
+  /* Styles for the closed state */
+  max-height: 2em;
+  /* Example: show only summary */
+  overflow: hidden;
+  transition: max-height .4s ease;
+}
+
+details[open] {
+  /* Styles for the open state */
+  max-height: 20em;
+  /* Example: allow content to expand */
+}
+
+details[open] summary::after {
+  transform: rotate(90deg);
+  /* Rotate for open state, if desired */
+  float: right;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+  /* Hide default Webkit marker */
+}
